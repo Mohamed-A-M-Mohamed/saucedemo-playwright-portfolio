@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test --project=chromium",
+    "test:demo": "playwright test --project=chromium-demo --workers=1",
+    "test:ui": "playwright test --project=chromium --ui",
+    "test:all": "playwright test --project=chromium --project=firefox --project=webkit"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -13,3 +18,5 @@
     "@types/node": "^26.6.11"
   }
 }
+
+

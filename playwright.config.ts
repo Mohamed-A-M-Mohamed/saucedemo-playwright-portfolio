@@ -38,6 +38,15 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
+    // Slow and visible Chrome, for watching or recording. Not used in CI.
+    ...(process.env.CI
+      ? []
+      : [
+          {
+            name: 'chromium-demo',
+            use: { ...devices['Desktop Chrome'], headless: false, launchOptions: { slowMo: 800 } },
+          },
+        ]),
 
     {
       name: 'firefox',
