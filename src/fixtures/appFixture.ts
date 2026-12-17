@@ -8,6 +8,7 @@ import { InventoryPage } from '../pages/InventoryPage';
 import { LoginPage } from '../pages/LoginPage';
 
 type AppFixtures = {
+  maximizeWindow: void;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
@@ -15,6 +16,18 @@ type AppFixtures = {
 };
 
 export const test = base.extend<AppFixtures>({
+  // Demo project only: maximize the browser window for recordings.
+  maximizeWindow: [
+    async ({ page }, use, testInfo) => {
+      if (testInfo.project.name === 'chromium-demo') {
+        const session = await page.context().newCDPSession(page);
+        const { windowId } = await session.send('Browser.getWindowForTarget');
+        await session.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'maximized' } });
+      }
+      await use();
+    },
+    { auto: true },
+  ],
   inventoryPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await loginPage.open();

@@ -33,20 +33,30 @@ export default defineConfig({
   },
 
   /* Configure projects for major browsers */
+
   projects: [
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-    // Slow and visible Chrome, for watching or recording. Not used in CI.
+    // Slow, visible, maximized Chrome for recording. Not used in CI.
     ...(process.env.CI
       ? []
       : [
           {
             name: 'chromium-demo',
-            use: { ...devices['Desktop Chrome'], headless: false, launchOptions: { slowMo: 800 } },
+            use: {
+              browserName: 'chromium' as const,
+              headless: false,
+              viewport: null,
+              launchOptions: {
+                slowMo: 800,
+                args: ['--window-position=-1920,0', '--start-maximized'],
+              },
+            },
           },
         ]),
+
 
     {
       name: 'firefox',
