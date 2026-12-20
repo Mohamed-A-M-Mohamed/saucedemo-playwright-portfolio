@@ -2,6 +2,8 @@
 
 ![Playwright Tests](https://github.com/Mohamed-A-M-Mohamed/saucedemo-playwright-portfolio/actions/workflows/playwright.yml/badge.svg)
 
+🎥 **Video walkthrough:** [Watch on YouTube](https://youtu.be/FL6dsYsi6Xk)
+
 End-to-end test framework for [saucedemo.com](https://www.saucedemo.com), built with **Playwright** and **TypeScript**.
 It is a small public demo of how I structure UI test automation: Page Object Model, fixtures, a CI pipeline and a deliberate approach to flaky tests.
 
