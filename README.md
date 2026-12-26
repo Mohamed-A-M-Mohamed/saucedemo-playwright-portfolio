@@ -86,6 +86,29 @@ Run a single folder: `npm test -- tests/checkout`
 
 These are causes I have fixed in a larger company project. The demo keeps the same habits at a small scale.
 
+
+## AI-assisted test planning (human in the loop)
+
+I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (planner, generator, healer) in Claude Code, with a human review at every step. Agents propose; I decide.
+
+**How it works in this repo**
+1. The **planner** explores the live page and writes a test plan in Markdown.
+2. I **review the plan**: choose what's worth automating, remove hardcoded data and assertions that aren't requirements.
+3. The **generator** turns the reviewed scenarios into Playwright tests *(next step)*.
+4. Every file change is shown as a **diff** and only applied after I approve it.
+
+**Evidence**
+- [Planner's original plan](docs/inventory-plan-original.md) vs [my reviewed plan](specs/inventory.md)
+- [AI review log](docs/ai-review-log.md): what the agents suggested, what I decided, and why
+
+**Example decisions from the review**
+- Replaced hardcoded product orders with orders computed from the page data
+- Dropped an assertion on the order of two equally priced items (an observation, not a requirement)
+- Kept a real defect the planner found (Reset App State) as a `test.fail` test
+
+<img width="934" height="494" alt="Screenshot 2026-12-25 214720" src="https://github.com/user-attachments/assets/06560b30-0909-453e-a737-968a95c91a7b" />
+
+
 ## Roadmap
 
 - [ ] `@step` decorator for readable report steps
