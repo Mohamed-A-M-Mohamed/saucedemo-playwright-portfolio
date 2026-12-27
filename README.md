@@ -115,7 +115,7 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 
 
 
-- [ ] `@step` decorator for readable report steps
+- [x] `@step` decorator for readable report steps
 - [ ] ESLint, Prettier and a pre-commit hook
 - [ ] Environment configuration (base URL per stage)
 - [ ] Table tests (ag-Grid example)
