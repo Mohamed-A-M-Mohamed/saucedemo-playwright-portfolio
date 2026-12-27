@@ -10,8 +10,7 @@ It is a small public demo of how I structure UI test automation: Page Object Mod
 ## What is covered
 
 - **Login:** valid login, locked-out user error
-- **Inventory:** product list, sorting by price
-- **Cart:** add and remove a product
+- **Inventory:** product list, sorting by name and price (both directions), add/remove with cart badge, cart state across sorting and reload, a known Reset App State defect (`test.fail`)- **Cart:** add and remove a product
 - **Checkout:** complete purchase, validation of required fields
 
 ## Tech stack
@@ -94,8 +93,8 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 **How it works in this repo**
 1. The **planner** explores the live page and writes a test plan in Markdown.
 2. I **review the plan**: choose what's worth automating, remove hardcoded data and assertions that aren't requirements.
-3. The **generator** turns the reviewed scenarios into Playwright tests *(next step)*.
-4. Every file change is shown as a **diff** and only applied after I approve it.
+3. The **generator** turns the reviewed scenarios into Playwright tests, which I review, refactor into the page objects and merge into the feature's spec file.
+4. Every file change needs my **approval**; edits to existing files are reviewed as **diffs** before they're applied.
 
 **Evidence**
 - [Planner's original plan](docs/inventory-plan-original.md) vs [my reviewed plan](specs/inventory.md)
@@ -105,11 +104,16 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 - Replaced hardcoded product orders with orders computed from the page data
 - Dropped an assertion on the order of two equally priced items (an observation, not a requirement)
 - Kept a real defect the planner found (Reset App State) as a `test.fail` test
+- Moved locators the generator had written inline into `InventoryPage` and `SidebarMenu`
+- Made all cart-button actions match the exact product name, and check the button label before clicking
 
-<img width="934" height="494" alt="Screenshot 2026-12-25 214720" src="https://github.com/user-attachments/assets/06560b30-0909-453e-a737-968a95c91a7b" />
+<img width="934" height="494" alt="Reviewing an agent's change to the test plan as a diff" src="https://github.com/user-attachments/assets/06560b30-0909-453e-a737-968a95c91a7b" />
 
+**Result:** 5 new inventory tests, all 42 runs green across Chromium, Firefox and WebKit, without a `CLAUDE.md`. The main agent inferred the repo's conventions from the code and the review log.
 
 ## Roadmap
+
+
 
 - [ ] `@step` decorator for readable report steps
 - [ ] ESLint, Prettier and a pre-commit hook

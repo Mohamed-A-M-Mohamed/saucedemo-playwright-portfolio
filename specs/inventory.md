@@ -56,7 +56,7 @@ Target: https://www.saucedemo.com/inventory.html, user standard_user / secret_sa
 
 #### 1.2. [P1] Sort by Name (Z to A), then back to Name (A to Z)
 
-**File:** `tests/inventory/sort-by-name.spec.ts`
+**File:** `tests/inventory/inventory.spec.ts`
 
 **Steps:**
   1. Starting state: fresh session on /inventory.html.
@@ -71,7 +71,7 @@ Target: https://www.saucedemo.com/inventory.html, user standard_user / secret_sa
 
 #### 1.3. [P1] Sort by Price (high to low)
 
-**File:** `tests/inventory/sort-by-price-desc.spec.ts`
+**File:** `tests/inventory/inventory.spec.ts`
 
 **Steps:**
   1. Starting state: fresh session on /inventory.html.
@@ -100,7 +100,7 @@ Target: https://www.saucedemo.com/inventory.html, user standard_user / secret_sa
 
 #### 2.1. [P1] Adding and removing a product toggles its button and the cart badge
 
-**File:** `tests/inventory/add-remove.spec.ts`
+**File:** `tests/inventory/inventory.spec.ts`
 
 **Steps:**
   1. Starting state: fresh session on /inventory.html.
@@ -128,7 +128,7 @@ Target: https://www.saucedemo.com/inventory.html, user standard_user / secret_sa
 
 #### 2.3. [P1] Cart state follows the product through sorting and survives a reload
 
-**File:** `tests/inventory/cart-state.spec.ts`
+**File:** `tests/inventory/inventory.spec.ts`
 
 **Steps:**
   1. Starting state: fresh session on /inventory.html.
@@ -255,7 +255,7 @@ Target: https://www.saucedemo.com/inventory.html, user standard_user / secret_sa
 
 #### 4.6. [P1] KNOWN DEFECT: Reset App State should restore 'Add to cart' buttons without a reload
 
-**File:** `tests/inventory/reset-buttons.spec.ts`
+**File:** `tests/inventory/inventory.spec.ts`
 
 **Implementation note:** mark this test with `test.fail`. Assert the expected (correct) behaviour in step 3, not the observed behaviour.
 
