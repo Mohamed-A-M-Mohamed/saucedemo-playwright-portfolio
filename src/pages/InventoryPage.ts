@@ -2,6 +2,7 @@ import { Locator, Page } from '@playwright/test';
 import { Header } from './components/Header';
 import { SidebarMenu } from './components/SidebarMenu';
 import { BasePage } from './BasePage';
+import { step } from '../utils/step-decorator';
 
 export class InventoryPage extends BasePage {
   readonly title: Locator;
@@ -27,6 +28,7 @@ export class InventoryPage extends BasePage {
     this.sidebarMenu = new SidebarMenu(page);
   }
 
+  @step('Sort products by {0}')
   async sortBy(option: 'az' | 'za' | 'lohi' | 'hilo'): Promise<void> {
     await this.sortDropdown.selectOption(option);
   }
@@ -43,10 +45,12 @@ export class InventoryPage extends BasePage {
       .getByRole('button', { name: /^(Add to cart|Remove)$/ });
   }
 
+  @step('Add {0} to cart')
   async addToCart(productName: string): Promise<void> {
     await this.cartButtonFor(productName).and(this.page.getByRole('button', { name: 'Add to cart' })).click();
   }
 
+  @step('Remove {0} from cart')
   async removeFromCart(productName: string): Promise<void> {
     await this.cartButtonFor(productName).and(this.page.getByRole('button', { name: 'Remove' })).click();
   }

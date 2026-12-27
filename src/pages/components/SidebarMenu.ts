@@ -1,5 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 
+import { step } from '../../utils/step-decorator';
+
 export class SidebarMenu {
   readonly panel: Locator;
   readonly openButton: Locator;
@@ -14,14 +16,17 @@ export class SidebarMenu {
     this.resetAppStateButton = page.getByRole('button', { name: 'Reset App State' });
   }
 
+  @step('Open side menu')
   async open(): Promise<void> {
     await this.openButton.click();
   }
 
+  @step('Close side menu')
   async close(): Promise<void> {
     await this.closeButton.click();
   }
 
+  @step('Reset app state')
   async resetAppState(): Promise<void> {
     await this.resetAppStateButton.click();
   }

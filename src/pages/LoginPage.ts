@@ -1,6 +1,7 @@
 import { Locator, Page } from '@playwright/test';
 
 import { BasePage } from './BasePage';
+import { step } from '../utils/step-decorator';
 
 export class LoginPage extends BasePage {
   readonly usernameInput: Locator;
@@ -16,10 +17,12 @@ export class LoginPage extends BasePage {
     this.errorMessage = page.locator('[data-test="error"]');
   }
 
+  @step('Open login page')
   async open(): Promise<void> {
     await this.goto('/');
   }
 
+  @step('Log in as {0}')
   async login(username: string, password: string): Promise<void> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
