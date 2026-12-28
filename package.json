@@ -9,7 +9,9 @@
     "test:ui": "playwright test --project=chromium --ui",
     "test:all": "playwright test --project=chromium --project=firefox --project=webkit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "keywords": [],
   "author": "",
