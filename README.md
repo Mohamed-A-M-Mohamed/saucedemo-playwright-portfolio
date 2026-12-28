@@ -120,7 +120,7 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 ## Roadmap
 
 - [x] `@step` decorator for readable report steps
-- [ ] ESLint, Prettier and a pre-commit hook
+- [x] ESLint, Prettier and a pre-commit hook
 - [ ] Environment configuration (base URL per stage)
 - [ ] Table tests (ag-Grid example)
 - [ ] Tests for the other demo users
