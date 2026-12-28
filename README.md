@@ -41,12 +41,12 @@ npm install
 npx playwright install
 ```
 
-| Command | What it does |
-|---|---|
-| `npm test` | Chrome only, headless |
+| Command             | What it does                                 |
+| ------------------- | -------------------------------------------- |
+| `npm test`          | Chrome only, headless                        |
 | `npm run test:demo` | Chrome, visible and slowed down (local only) |
-| `npm run test:ui` | Playwright UI mode with a step timeline |
-| `npm run test:all` | Chromium, Firefox and WebKit |
+| `npm run test:ui`   | Playwright UI mode with a step timeline      |
+| `npm run test:all`  | Chromium, Firefox and WebKit                 |
 
 Run a single folder: `npm test -- tests/checkout`
 
@@ -59,48 +59,54 @@ Run a single folder: `npm test -- tests/checkout`
 ## Locator strategy & flakiness handling
 
 ### Locators
+
 1. Prefer stable test attributes (`data-test`) and accessible roles over CSS classes or XPath.
 2. Scope instead of indexing: find the row or card by its text, then act inside it
    (`items.filter({ hasText: name }).getByRole('button', ...)`). No `.nth(2)`.
 3. All locators live in page objects, never in tests.
 
 ### Waiting
+
 4. No fixed sleeps. Web-first assertions such as `expect(locator).toHaveText(...)` retry until the page is ready.
 
 ### Isolation
+
 5. Every test gets a fresh browser context and its own login through the fixture. Tests do not depend on each other or on order.
 
 ### How I analyse a flaky test
+
 1. Reproduce it: `npx playwright test <file> --repeat-each=10 --workers=1`
 2. Watch it: `npm run test:demo` or `npm run test:ui`, and open the screenshot or trace of the failure.
 3. Name the cause, then fix the cause, not the symptom. No blind retries or bigger timeouts.
 
-| Typical cause | What it looks like | Fix |
-|---|---|---|
-| Overlay (cookie banner, popup) | Click times out, screenshot shows the dialog | Handle it in one central place, for example with `page.addLocatorHandler` |
-| Locator matches the wrong element | "element is not enabled" while waiting | Narrow it down: scope by row text, use `:enabled` |
-| UI changed | "element(s) not found" | Update the locator in one page object |
-| Page or backend did not load | Timeout on the first element | Wait for a specific state, check the backend |
-| Leftover or shared test data | Passes alone, fails in the suite | Make tests independent, avoid hardcoded data |
+| Typical cause                     | What it looks like                           | Fix                                                                       |
+| --------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- |
+| Overlay (cookie banner, popup)    | Click times out, screenshot shows the dialog | Handle it in one central place, for example with `page.addLocatorHandler` |
+| Locator matches the wrong element | "element is not enabled" while waiting       | Narrow it down: scope by row text, use `:enabled`                         |
+| UI changed                        | "element(s) not found"                       | Update the locator in one page object                                     |
+| Page or backend did not load      | Timeout on the first element                 | Wait for a specific state, check the backend                              |
+| Leftover or shared test data      | Passes alone, fails in the suite             | Make tests independent, avoid hardcoded data                              |
 
 These are causes I have fixed in a larger company project. The demo keeps the same habits at a small scale.
-
 
 ## AI-assisted test planning (human in the loop)
 
 I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (planner, generator, healer) in Claude Code, with a human review at every step. Agents propose; I decide.
 
 **How it works in this repo**
+
 1. The **planner** explores the live page and writes a test plan in Markdown.
 2. I **review the plan**: choose what's worth automating, remove hardcoded data and assertions that aren't requirements.
 3. The **generator** turns the reviewed scenarios into Playwright tests, which I review, refactor into the page objects and merge into the feature's spec file.
 4. Every file change needs my **approval**; edits to existing files are reviewed as **diffs** before they're applied.
 
 **Evidence**
+
 - [Planner's original plan](docs/inventory-plan-original.md) vs [my reviewed plan](specs/inventory.md)
 - [AI review log](docs/ai-review-log.md): what the agents suggested, what I decided, and why
 
 **Example decisions from the review**
+
 - Replaced hardcoded product orders with orders computed from the page data
 - Dropped an assertion on the order of two equally priced items (an observation, not a requirement)
 - Kept a real defect the planner found (Reset App State) as a `test.fail` test
@@ -112,8 +118,6 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 **Result:** 5 new inventory tests, all 42 runs green across Chromium, Firefox and WebKit, without a `CLAUDE.md`. The main agent inferred the repo's conventions from the code and the review log.
 
 ## Roadmap
-
-
 
 - [x] `@step` decorator for readable report steps
 - [ ] ESLint, Prettier and a pre-commit hook

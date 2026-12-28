@@ -47,11 +47,15 @@ export class InventoryPage extends BasePage {
 
   @step('Add {0} to cart')
   async addToCart(productName: string): Promise<void> {
-    await this.cartButtonFor(productName).and(this.page.getByRole('button', { name: 'Add to cart' })).click();
+    await this.cartButtonFor(productName)
+      .and(this.page.getByRole('button', { name: 'Add to cart' }))
+      .click();
   }
 
   @step('Remove {0} from cart')
   async removeFromCart(productName: string): Promise<void> {
-    await this.cartButtonFor(productName).and(this.page.getByRole('button', { name: 'Remove' })).click();
+    await this.cartButtonFor(productName)
+      .and(this.page.getByRole('button', { name: 'Remove' }))
+      .click();
   }
 }
