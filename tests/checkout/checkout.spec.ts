@@ -7,11 +7,8 @@ test.describe('Checkout', () => {
     await inventoryPage.addToCart(PRODUCT);
     await inventoryPage.header.openCart();
     await cartPage.startCheckout();
-
-    await checkoutPage.fillInformation('Test', 'User', '40213');
-    await checkoutPage.continue();
+    await checkoutPage.submitInformation('Test', 'User', '40213');
     await checkoutPage.finish();
-
     await expect(checkoutCompletePage.header).toHaveText('Thank you for your order!');
   });
 

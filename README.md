@@ -50,6 +50,17 @@ npx playwright install
 
 Run a single folder: `npm test -- tests/checkout`
 
+### Environments
+
+Settings per stage live in `env/.env.<stage>` and are loaded with dotenv. `TEST_ENV` selects the stage (default: `prod`):
+
+```bash
+$env:TEST_ENV="staging"; npm test   # PowerShell
+TEST_ENV=staging npm test           # bash
+```
+
+Saucedemo has only one environment, so only `env/.env.prod` exists; `env/.env.example` documents the variables.
+
 ## Design decisions
 
 - **Page Object Model:** pages expose actions like `login()` or `addToCart()`. Tests read like user stories and contain no selectors.
@@ -117,10 +128,14 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 
 **Result:** 5 new inventory tests, all 42 runs green across Chromium, Firefox and WebKit, without a `CLAUDE.md`. The main agent inferred the repo's conventions from the code and the review log.
 
+**Real example from this repo:** the WebKit checkout test failed about 1 in 25 runs.
+`--repeat-each=50` reproduced it, the trace showed the form had reset itself (empty fields, "First Name is required"),
+and the fix retries fill + Continue until the overview page opens. Verified with 200/200 green runs.
+
 ## Roadmap
 
 - [x] `@step` decorator for readable report steps
 - [x] ESLint, Prettier and a pre-commit hook
-- [ ] Environment configuration (base URL per stage)
+- [x] Environment configuration (base URL per stage)
 - [ ] Table tests (ag-Grid example)
 - [ ] Tests for the other demo users
