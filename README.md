@@ -10,24 +10,32 @@ It is a small public demo of how I structure UI test automation: Page Object Mod
 ## What is covered
 
 - **Login:** valid login, locked-out user error
-- **Inventory:** product list, sorting by name and price (both directions), add/remove with cart badge, cart state across sorting and reload, a known Reset App State defect (`test.fail`)- **Cart:** add and remove a product
+- **Inventory:** product list, sorting by name and price (both directions), add/remove with cart badge, cart state across sorting and reload, a known Reset App State defect (`test.fail`)
+- **Cart:** add and remove a product
 - **Checkout:** complete purchase, validation of required fields
 
 ## Tech stack
 
+- **AI-assisted testing:** Playwright test agents (planner, generator) in Claude Code, with human review of every plan, test and file change
 - Playwright Test and TypeScript
 - GitHub Actions (runs on every push, in Chromium, Firefox and WebKit)
+- ESLint (with the Playwright plugin), Prettier, husky + lint-staged pre-commit hook
+- dotenv for per-stage configuration
 
 ## Project structure
 
 ```
 src/
   pages/            page objects (BasePage, LoginPage, InventoryPage, CartPage, ...)
-    components/     shared components (Header)
+    components/     shared components (Header, SidebarMenu)
   fixtures/         appFixture: logged-in state and page objects for the tests
   data/             test users
+  utils/            @step decorator for report steps
 tests/
   login/  inventory/  cart/  checkout/
+specs/              reviewed test plans (from the planner agent)
+docs/               AI review log, original planner output
+env/                per-stage settings (.env.prod, .env.example)
 playwright.config.ts
 .github/workflows/  CI pipeline
 ```
@@ -100,9 +108,14 @@ Saucedemo has only one environment, so only `env/.env.prod` exists; `env/.env.ex
 
 These are causes I have fixed in a larger company project. The demo keeps the same habits at a small scale.
 
+**Real example from this repo:** the WebKit checkout test failed about 1 in 25 runs.
+`--repeat-each=50` reproduced it, the trace showed the form had reset itself (empty fields, "First Name is required"),
+and the fix retries fill + Continue until the overview page opens. Verified with 200/200 green runs.
+
 ## AI-assisted test planning (human in the loop)
 
-I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (planner, generator, healer) in Claude Code, with a human review at every step. Agents propose; I decide.
+I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (planner and generator) in Claude Code, with a human review at every step.
+Agents propose; I decide.
 
 **How it works in this repo**
 
@@ -128,14 +141,9 @@ I use [Playwright's test agents](https://playwright.dev/docs/test-agents) (plann
 
 **Result:** 5 new inventory tests, all 42 runs green across Chromium, Firefox and WebKit, without a `CLAUDE.md`. The main agent inferred the repo's conventions from the code and the review log.
 
-**Real example from this repo:** the WebKit checkout test failed about 1 in 25 runs.
-`--repeat-each=50` reproduced it, the trace showed the form had reset itself (empty fields, "First Name is required"),
-and the fix retries fill + Continue until the overview page opens. Verified with 200/200 green runs.
-
 ## Roadmap
 
 - [x] `@step` decorator for readable report steps
 - [x] ESLint, Prettier and a pre-commit hook
 - [x] Environment configuration (base URL per stage)
-- [ ] Table tests (ag-Grid example)
 - [ ] Tests for the other demo users
