@@ -7,6 +7,8 @@
 End-to-end test framework for [saucedemo.com](https://www.saucedemo.com), built with **Playwright** and **TypeScript**.
 It is a small public demo of how I structure UI test automation: Page Object Model, fixtures, a CI pipeline and a deliberate approach to flaky tests.
 
+Sister repo: [saucedemo-playwright-ai-built](https://github.com/Mohamed-A-M-Mohamed/saucedemo-playwright-ai-built), the same app with a framework built by GitHub Copilot from an empty folder, reviewed by me at every step.
+
 ## What is covered
 
 - **Login:** valid login, locked-out user error
@@ -140,6 +142,28 @@ Agents propose; I decide.
 <img width="934" height="494" alt="Reviewing an agent's change to the test plan as a diff" src="https://github.com/user-attachments/assets/06560b30-0909-453e-a737-968a95c91a7b" />
 
 **Result:** 5 new inventory tests, all 42 runs green across Chromium, Firefox and WebKit, without a `CLAUDE.md`. The main agent inferred the repo's conventions from the code and the review log.
+
+## Comparison with the AI-built repo
+
+This framework is written by hand; AI agents (Claude Code) only added tests on top, under review. In [saucedemo-playwright-ai-built](https://github.com/Mohamed-A-M-Mohamed/saucedemo-playwright-ai-built), GitHub Copilot built the whole framework from an empty folder, steered by my plan review and a fix round after every step.
+
+|                    | This repo (hand-built)                                   | AI-built repo                                     |
+| ------------------ | -------------------------------------------------------- | ------------------------------------------------- |
+| Page structure     | `BasePage` + shared components (`Header`, `SidebarMenu`) | Flat page objects, no base class or components    |
+| Checkout           | One `CheckoutPage` for both steps                        | Separate Information, Overview and Complete pages |
+| Report readability | `@step` decorator: named steps in the report             | None                                              |
+| Environments       | dotenv + `TEST_ENV` per stage                            | Base URL set in the config                        |
+| Debug support      | `chromium-demo` project (visible, slowed down)           | None                                              |
+| Type check         | None                                                     | `tsc --noEmit`                                    |
+| Login coverage     | Valid login, locked-out user                             | Also invalid credentials and blank fields         |
+| Checkout totals    | Not checked                                              | Subtotal + tax = total, computed from item prices |
+| Sorting tests      | One test per sort mode                                   | One data-driven loop                              |
+| Known defects      | Reset App State as `test.fail`                           | `problem_user` image defect as `test.fail`        |
+| Flaky tests        | WebKit checkout flake found and fixed (200/200 green)    | Not yet checked with repeated runs                |
+
+**Result:** the AI-built repo covers more test cases and was built much faster. This repo has more framework engineering: a base class, components, report steps, environments and a real flake investigation.
+
+Both AI tools made the same kinds of mistakes (asserting the order of equally priced products, selectors in tests, values that should be computed), and the same review rules caught them.
 
 ## Roadmap
 
