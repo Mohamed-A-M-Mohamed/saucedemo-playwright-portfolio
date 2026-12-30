@@ -147,19 +147,21 @@ Agents propose; I decide.
 
 This framework is written by hand; AI agents (Claude Code) only added tests on top, under review. In [saucedemo-playwright-ai-built](https://github.com/Mohamed-A-M-Mohamed/saucedemo-playwright-ai-built), GitHub Copilot built the whole framework from an empty folder, steered by my plan review and a fix round after every step.
 
-|                    | This repo (hand-built)                                   | AI-built repo                                     |
-| ------------------ | -------------------------------------------------------- | ------------------------------------------------- |
-| Page structure     | `BasePage` + shared components (`Header`, `SidebarMenu`) | Flat page objects, no base class or components    |
-| Checkout           | One `CheckoutPage` for both steps                        | Separate Information, Overview and Complete pages |
-| Report readability | `@step` decorator: named steps in the report             | None                                              |
-| Environments       | dotenv + `TEST_ENV` per stage                            | Base URL set in the config                        |
-| Debug support      | `chromium-demo` project (visible, slowed down)           | None                                              |
-| Type check         | None                                                     | `tsc --noEmit`                                    |
-| Login coverage     | Valid login, locked-out user                             | Also invalid credentials and blank fields         |
-| Checkout totals    | Not checked                                              | Subtotal + tax = total, computed from item prices |
-| Sorting tests      | One test per sort mode                                   | One data-driven loop                              |
-| Known defects      | Reset App State as `test.fail`                           | `problem_user` image defect as `test.fail`        |
-| Flaky tests        | WebKit checkout flake found and fixed (200/200 green)    | Not yet checked with repeated runs                |
+|                    | This repo (hand-built)                                   | AI-built repo                                                                                                                   |
+| ------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Page structure     | `BasePage` + shared components (`Header`, `SidebarMenu`) | Flat page objects, no base class or components                                                                                  |
+| Checkout           | One `CheckoutPage` for both steps                        | Separate Information, Overview and Complete pages                                                                               |
+| Report readability | `@step` decorator: named steps in the report             | None                                                                                                                            |
+| Environments       | dotenv + `TEST_ENV` per stage                            | Base URL set in the config                                                                                                      |
+| Debug support      | `chromium-demo` project (visible, slowed down)           | None                                                                                                                            |
+| Type check         | None                                                     | `tsc --noEmit`                                                                                                                  |
+| Login coverage     | Valid login, locked-out user                             | Also invalid credentials and blank fields                                                                                       |
+| Checkout totals    | Not checked                                              | Subtotal + tax = total, computed from item prices                                                                               |
+| Sorting tests      | One test per sort mode                                   | One data-driven loop                                                                                                            |
+| Known defects      | Reset App State as `test.fail`                           | `problem_user` image defect as `test.fail`                                                                                      |
+| Flaky tests        | WebKit form-reset flake found and fixed (200/200)        | Three WebKit flakes, all found by my stress runs, not by the agent; two fixed by hand with the pattern from this repo (200/200) |
+
+**Where the human part mattered.** The AI-built suite was green in every normal run (45/45), and the agent never ran repeated runs on its own. Using the flaky-test method from this repo (`--repeat-each=100` in WebKit), it failed on the first repetition. The trace showed a loose locator: `getByRole('button', { name: 'Continue' })` clicked "Continue Shopping" while the cart page was still on screen. Copilot fixed that with my trace evidence. The next stress runs showed the same form-reset flake I had fixed here, plus a lost Back Home click; Copilot's fix was a workaround and it called the second one unrelated. I fixed both with the "retry until the next page opens" pattern from this repo: 200/200. Writing passing tests was fast with AI; proving they pass for the right reason took a human with a method.
 
 **Result:** the AI-built repo covers more test cases and was built much faster. This repo has more framework engineering: a base class, components, report steps, environments and a real flake investigation.
 
